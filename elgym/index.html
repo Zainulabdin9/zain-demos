@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>El GYM Food Truck — Website Concept Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0e0e0e;--panel:#171717;--lime:#c6f432;--orange:#ff6a1a;--text:#f4f4f0;--muted:#a3a39b;--line:rgba(244,244,240,.12)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  .disp{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5px;font-weight:400}
+  [data-es]{display:none}
+  body.es [data-en]{display:none}
+  body.es [data-es]{display:revert}
+
+  .concept{background:var(--lime);color:#111;font-size:13.5px;font-weight:700;text-align:center;padding:9px 14px;position:sticky;top:0;z-index:50}
+
+  nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;gap:16px}
+  .logo{font-size:28px;line-height:1}
+  .logo b{color:var(--lime);font-weight:400}
+  .navr{display:flex;align-items:center;gap:22px}
+  .navr a{text-decoration:none;font-size:14.5px;color:var(--muted)}
+  .navr a:hover{color:var(--text)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+  .lang button{background:none;border:0;color:var(--muted);font:600 13px Inter,sans-serif;padding:7px 12px;cursor:pointer}
+  .lang button.on{background:var(--text);color:#111}
+
+  .hero{position:relative;overflow:hidden;padding:30px 0 90px;border-bottom:1px solid var(--line)}
+  .hero::after{content:"";position:absolute;right:-180px;top:-120px;width:620px;height:620px;border-radius:50%;
+    background:radial-gradient(circle,rgba(198,244,50,.28),rgba(255,106,26,.12) 45%,transparent 70%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:1}
+  .pill{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600}
+  .pill .s{color:var(--lime);letter-spacing:2px}
+  h1{font-size:clamp(56px,9vw,112px);line-height:.92;margin:20px 0 18px}
+  h1 em{font-style:normal;color:var(--lime)}
+  .lede{font-size:18px;color:var(--muted);max-width:520px}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px}
+  .btn-lime{background:var(--lime);color:#111}
+  .btn-lime:hover{background:#b3e01f}
+  .btn-line{border:1px solid var(--line)}
+  .btn-line:hover{border-color:var(--text)}
+
+  .plate{aspect-ratio:1/1;border-radius:26px;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 35% 65%,rgba(255,106,26,.75),transparent 50%),
+               radial-gradient(circle at 70% 30%,rgba(198,244,50,.45),transparent 55%),
+               linear-gradient(150deg,#262626,#0b0b0b);
+    display:grid;place-items:center;color:rgba(244,244,240,.65);font-size:12.5px;letter-spacing:1.5px;text-transform:uppercase}
+  .plate .tag{position:absolute;bottom:20px;left:20px;right:20px;background:rgba(14,14,14,.85);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-transform:none;letter-spacing:0;color:var(--text);font-size:14px}
+  .plate .tag strong{color:var(--lime)}
+
+  section{padding:84px 0}
+  .kicker{font-size:12.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--orange)}
+  h2{font-size:clamp(38px,5.5vw,64px);line-height:.98;margin:10px 0 14px}
+  .sub{color:var(--muted);max-width:560px}
+
+  .burgers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .b{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;position:relative}
+  .b .n{font-size:13px;color:var(--lime);font-weight:700}
+  .b h3{font-size:30px;margin:6px 0 6px}
+  .b p{font-size:14.5px;color:var(--muted)}
+  .b.hot{border-color:rgba(255,106,26,.5)}
+  .b.hot .n{color:var(--orange)}
+
+  .more{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  .m{border:1px dashed var(--line);border-radius:18px;padding:20px}
+  .m h4{font-size:22px}
+  .m p{font-size:14px;color:var(--muted)}
+  .note{margin-top:18px;font-size:13px;color:var(--muted);font-style:italic}
+
+  .info{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px}
+  .card h3{font-size:28px;margin-bottom:12px}
+  .status{display:inline-block;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:rgba(198,244,50,.14);color:var(--lime);margin-bottom:14px}
+  .hours{width:100%;border-collapse:collapse;font-size:15px}
+  .hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+  .hours td:last-child{text-align:right;color:var(--muted)}
+  .hours tr.today td{color:var(--text);font-weight:700}
+  .row{padding:12px 0;border-bottom:1px solid var(--line)}
+  .row small{display:block;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+  .row strong{font-size:17px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted)}
+
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+  footer .d{margin-top:10px;font-size:12.5px}
+
+  @media (max-width:880px){
+    .navr a{display:none}
+    .hero-grid,.info{grid-template-columns:1fr}
+    .burgers,.more{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="concept">
+  <span data-en>Concept preview made for the owners of El GYM Food Truck &middot; not the official website &middot; designed by Zain ul Abdin</span>
+  <span data-es>Vista previa de concepto para los dueños de El GYM Food Truck &middot; no es el sitio oficial &middot; diseñado por Zain ul Abdin</span>
+</div>
+
+<div class="wrap">
+  <nav>
+    <div class="logo disp">El <b>GYM</b> Food Truck</div>
+    <div class="navr">
+      <a href="#menu"><span data-en>Menu</span><span data-es>Menú</span></a>
+      <a href="#visit"><span data-en>Hours &amp; location</span><span data-es>Horario y ubicación</span></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="b-en" class="on" onclick="setLang('en')">EN</button>
+        <button id="b-es" onclick="setLang('es')">ES</button>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="s">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span data-en>4.7 on Google &middot; 123 reviews</span><span data-es>4.7 en Google &middot; 123 reseñas</span></span>
+      <h1 class="disp" data-en>Heavyweight <em>burgers.</em><br>No excuses.</h1>
+      <h1 class="disp" data-es>Hamburguesas <em>de peso.</em><br>Sin excusas.</h1>
+      <p class="lede" data-en>Signature burgers made with certified fresh ground beef, plus hot dogs, sandwiches and gourmet tacos. On North College Ave in Fayetteville.</p>
+      <p class="lede" data-es>Hamburguesas de la casa con carne molida fresca certificada, además de hot dogs, sándwiches y tacos gourmet. En North College Ave, Fayetteville.</p>
+      <div class="ctas">
+        <a class="btn btn-lime" href="tel:+14796854972"><span data-en>Call to order</span><span data-es>Llama para ordenar</span></a>
+        <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&query=4782+N+College+Ave+Fayetteville+AR+72764" target="_blank" rel="noopener"><span data-en>Get directions</span><span data-es>Cómo llegar</span></a>
+      </div>
+    </div>
+    <div class="plate">
+      <span data-en>Your best burger photo here</span><span data-es>Aquí va tu mejor foto</span>
+      <div class="tag"><strong data-en>Today's pick:</strong><strong data-es>Recomendado:</strong> <span data-en>the Gym Burger with seasoned fries</span><span data-es>la Gym Burger con papas sazonadas</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="wrap">
+    <span class="kicker"><span data-en>The lineup</span><span data-es>El menú</span></span>
+    <h2 class="disp"><span data-en>Pick your burger.</span><span data-es>Escoge tu hamburguesa.</span></h2>
+    <p class="sub" data-en>The burgers customers mention most in their reviews. Generous portions, flavorful meat, well-seasoned fries.</p>
+    <p class="sub" data-es>Las hamburguesas que más mencionan los clientes. Porciones generosas, carne con sabor y papas bien sazonadas.</p>
+
+    <div class="burgers">
+      <div class="b"><div class="n">01 &middot; <span data-en>House signature</span><span data-es>De la casa</span></div><h3 class="disp">Gym Burger</h3><p data-en>The one the truck is named for. Fresh ground beef, built big.</p><p data-es>La que le da nombre al truck. Carne fresca, bien cargada.</p></div>
+      <div class="b"><div class="n">02 &middot; <span data-en>Fan favourite</span><span data-es>Favorita</span></div><h3 class="disp">California Burger</h3><p data-en>A fresh, loaded take on the classic.</p><p data-es>Una versión fresca y cargada del clásico.</p></div>
+      <div class="b hot"><div class="n">03 &middot; <span data-en>Spicy</span><span data-es>Picante</span></div><h3 class="disp">Diablo Burger</h3><p data-en>For people who like it hot.</p><p data-es>Para los que aguantan el picante.</p></div>
+      <div class="b"><div class="n">04 &middot; <span data-en>Street style</span><span data-es>Estilo calle</span></div><h3 class="disp">Pastor Burger</h3><p data-en>Al pastor flavour meets the burger.</p><p data-es>El sabor al pastor, en hamburguesa.</p></div>
+      <div class="b"><div class="n">05 &middot; <span data-en>Smoky</span><span data-es>Ahumada</span></div><h3 class="disp">Chipotle Burger</h3><p data-en>Smoky chipotle heat in every bite.</p><p data-es>Chipotle ahumado en cada mordida.</p></div>
+      <div class="b"><div class="n">06 &middot; <span data-en>Side or meal</span><span data-es>Para compartir</span></div><h3 class="disp">Pulled Pork Fries</h3><p data-en>Seasoned fries piled with pulled pork.</p><p data-es>Papas sazonadas con cerdo desmenuzado.</p></div>
+    </div>
+
+    <div class="more">
+      <div class="m"><h4 class="disp">Hot dogs</h4><p data-en>Quick, loaded, delicious.</p><p data-es>Rápidos, cargados, deliciosos.</p></div>
+      <div class="m"><h4 class="disp"><span data-en>Sandwiches</span><span data-es>Sándwiches</span></h4><p data-en>Hearty and made to order.</p><p data-es>Bien servidos y al momento.</p></div>
+      <div class="m"><h4 class="disp"><span data-en>Gourmet tacos</span><span data-es>Tacos gourmet</span></h4><p data-en>Our take on tacos, done right.</p><p data-es>Nuestros tacos, bien hechos.</p></div>
+    </div>
+    <p class="note" data-en>Concept note: full menu, prices and real food photos would be added from the owner.</p>
+    <p class="note" data-es>Nota: el menú completo, precios y fotos reales se agregarían con el dueño.</p>
+  </div>
+</section>
+
+<section id="visit" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker"><span data-en>Come hungry</span><span data-es>Ven con hambre</span></span>
+    <h2 class="disp"><span data-en>Hours &amp; location.</span><span data-es>Horario y ubicación.</span></h2>
+    <div class="info">
+      <div class="card">
+        <span class="status" id="status">&nbsp;</span>
+        <h3 class="disp"><span data-en>Hours</span><span data-es>Horario</span></h3>
+        <table class="hours" id="ht">
+          <tr data-d="1"><td><span data-en>Monday</span><span data-es>Lunes</span></td><td>11:00 AM – 8:30 PM</td></tr>
+          <tr data-d="2"><td><span data-en>Tuesday</span><span data-es>Martes</span></td><td><span data-en>Closed</span><span data-es>Cerrado</span></td></tr>
+          <tr data-d="3"><td><span data-en>Wednesday</span><span data-es>Miércoles</span></td><td>11:00 AM – 8:30 PM</td></tr>
+          <tr data-d="4"><td><span data-en>Thursday</span><span data-es>Jueves</span></td><td>11:00 AM – 8:30 PM</td></tr>
+          <tr data-d="5"><td><span data-en>Friday</span><span data-es>Viernes</span></td><td>11:00 AM – 8:30 PM</td></tr>
+          <tr data-d="6"><td><span data-en>Saturday</span><span data-es>Sábado</span></td><td>11:00 AM – 8:30 PM</td></tr>
+          <tr data-d="0"><td><span data-en>Sunday</span><span data-es>Domingo</span></td><td>12:00 – 6:00 PM</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <h3 class="disp"><span data-en>Find the truck</span><span data-es>Encuéntranos</span></h3>
+        <div class="row"><small><span data-en>Address</span><span data-es>Dirección</span></small><strong>4782 N College Ave, Fayetteville, AR 72764</strong></div>
+        <div class="row"><small><span data-en>Phone</span><span data-es>Teléfono</span></small><strong><a href="tel:+14796854972">(479) 685-4972</a></strong></div>
+        <div class="chips">
+          <span class="chip"><span data-en>Dine-in</span><span data-es>Comer aquí</span></span>
+          <span class="chip"><span data-en>Takeout</span><span data-es>Para llevar</span></span>
+          <span class="chip"><span data-en>Delivery</span><span data-es>Entrega</span></span>
+          <span class="chip"><span data-en>Kids' menu</span><span data-es>Menú infantil</span></span>
+          <span class="chip"><span data-en>Outdoor seating</span><span data-es>Mesas afuera</span></span>
+          <span class="chip"><span data-en>Free parking</span><span data-es>Estacionamiento gratis</span></span>
+          <span class="chip"><span data-en>Cards accepted</span><span data-es>Aceptamos tarjeta</span></span>
+        </div>
+        <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-lime" href="https://www.google.com/maps/search/?api=1&query=4782+N+College+Ave+Fayetteville+AR+72764" target="_blank" rel="noopener"><span data-en>Open in Google Maps</span><span data-es>Abrir en Google Maps</span></a>
+          <a class="btn btn-line" href="https://www.facebook.com/profile.php?id=100063621431559" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>El GYM Food Truck &middot; Fayetteville, Arkansas</div>
+    <div class="d" data-en>This is an unsolicited concept design prepared by Zain ul Abdin (zaiinulaabdin@gmail.com) to show the owners what a website could look like. It is not affiliated with or endorsed by El GYM Food Truck. Details come from the public Google Maps listing and Facebook page and may need correcting.</div>
+    <div class="d" data-es>Este es un diseño de concepto no solicitado, preparado por Zain ul Abdin (zaiinulaabdin@gmail.com) para mostrar a los dueños cómo podría verse un sitio web. No está afiliado ni aprobado por El GYM Food Truck. Los datos vienen de Google Maps y Facebook y pueden necesitar correcciones.</div>
+  </div>
+</footer>
+
+<script>
+  function setLang(l){
+    document.body.classList.toggle('es', l==='es');
+    document.documentElement.lang = l;
+    document.getElementById('b-en').classList.toggle('on', l==='en');
+    document.getElementById('b-es').classList.toggle('on', l==='es');
+    renderStatus();
+  }
+  function renderStatus(){
+    try{
+      const now=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Chicago"}));
+      const d=now.getDay(), m=now.getHours()*60+now.getMinutes();
+      document.querySelectorAll('#ht tr').forEach(r=>r.classList.toggle('today', +r.dataset.d===d));
+      const es=document.body.classList.contains('es');
+      let open=false, close='';
+      if(d===0){open=m>=720&&m<1080;close='6:00 PM';}
+      else if(d!==2){open=m>=660&&m<1230;close='8:30 PM';}
+      const el=document.getElementById('status');
+      el.textContent = open ? (es?'Abierto ahora · hasta ':'Open now · until ')+close
+                            : (es?'Cerrado ahora':'Closed now');
+    }catch(e){}
+  }
+  if((navigator.language||'').toLowerCase().startsWith('es')) setLang('es'); else renderStatus();
+</script>
+</body>
+</html>
